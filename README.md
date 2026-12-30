@@ -1,26 +1,31 @@
 # QA Engineer Take-Home Assessment
 
-This repository contains my submission for the QA Engineer (Mid-Level) take-home assessment.
+This repository contains the assessment work and supporting automation for the QA Engineer (Mid-Level) take-home.
 
 ## Repository structure
+- 01-business-logic — wallet transfer rules and business scenarios
+- 02-postman — ParaBank REST API collection and environment
+- 03-appium — Java / TestNG Android automation project
+- 04-playwright — Playwright web UI automation project
+- 05-security — security checklist and execution record
+- 06-bug-reports — bug report template and observation log
+- 07-test-cases — wallet transfer test cases
+- 08-database — SQL reconciliation and anomaly queries
+- 09-performance — k6 practice API performance script
+- evidence — time tracker template and evidence folder
 
-- `01-business-logic/` – wallet transfer requirements, rules and scenarios
-- `02-postman/` – API collection and environment
-- `03-appium/` – Android automation project
-- `04-playwright/` – web UI automation project
-- `05-security/` – security test approach and findings
-- `06-bug-reports/` – observed issues and reproduction details
-- `07-test-cases/` – wallet transfer test cases
-- `08-database/` – SQL validation queries
-- `09-performance/` – k6 performance test script and notes
-- `evidence/` – screenshots and time-tracking evidence
+## Important execution status
+The repository includes authored test assets and designed test cases. **Not all tests have been executed.** No bug findings, performance measurements, screenshots, or pass/fail outcomes are claimed unless backed by evidence committed to this repository. Before submission, run the suites in the required local environments, adapt any selectors/schema names as necessary, and add genuine evidence.
 
-## Important notes
+The assessment allows three hours of active working time. Fill the time tracker using actual times and attach the required screenshot; do not backdate or estimate it.
 
-All test data in this repository is fictional. Any execution results, screenshots, defects, and performance measurements must reflect tests actually run against the permitted demo systems. No results are presented as executed unless supported by evidence.
-
-The assessment limits active working time to three hours. The time tracker evidence will be added separately.
+## Quick start
+- Postman: import 02-postman/collection.json and 02-postman/environment.json. The collection uses ParaBank's published OpenAPI paths. Run login, list accounts, then the remaining requests. Ensure the demo user has at least two accounts before running transfer.
+- Appium: follow 03-appium/README.md; requires Java, Maven, Appium 2, emulator and the supplied APK.
+- Playwright: from 04-playwright run npm install, npx playwright install chromium, then npm test.
+- k6: from 09-performance run k6 run wallet-api.js. It targets the k6 practice API only, with a maximum of 10 VUs and 1m45s staged duration.
 
 ## Candidate profile
+QA Engineer with 4+ years of experience across fintech and API-driven products. Experience includes functional, API, integration, end-to-end and regression testing, using tools including Postman, Cypress, Selenium and JMeter.
 
-QA Engineer with 4+ years of experience across fintech and API-driven products. Experience includes functional, API, integration, end-to-end and regression testing, with tools including Postman, Cypress, Selenium and JMeter.
+All test data should be synthetic. Never include real passwords, customer information, API tokens or private company data in this repository.
