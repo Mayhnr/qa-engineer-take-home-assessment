@@ -1,0 +1,101 @@
+{
+  "info": {
+    "name": "QA Take-Home - Banking API",
+    "description": "Starter collection. Verify endpoint paths and request bodies against Swagger before execution.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 Login - configure endpoint",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\":\"{{username}}\",\"password\":\"{{password}}\"}"
+        }
+      }
+    },
+    {
+      "name": "02 List accounts",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/accounts"
+      }
+    },
+    {
+      "name": "03 Get account",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/accounts/{{accountId}}"
+      }
+    },
+    {
+      "name": "04 Get transactions",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/accounts/{{accountId}}/transactions"
+      }
+    },
+    {
+      "name": "05 Transfer - verify contract first",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/transfer",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"fromAccountId\":\"{{fromAccountId}}\",\"toAccountId\":\"{{toAccountId}}\",\"amount\":{{transferAmount}}}"
+        }
+      }
+    },
+    {
+      "name": "06 Verify final balance",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/accounts/{{accountId}}"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://parabank.parasoft.com/parabank/services/bank"
+    },
+    {
+      "key": "username",
+      "value": "REPLACE_ME"
+    },
+    {
+      "key": "password",
+      "value": "REPLACE_ME"
+    },
+    {
+      "key": "accountId",
+      "value": "REPLACE_ME"
+    },
+    {
+      "key": "fromAccountId",
+      "value": "REPLACE_ME"
+    },
+    {
+      "key": "toAccountId",
+      "value": "REPLACE_ME"
+    },
+    {
+      "key": "transferAmount",
+      "value": "10"
+    }
+  ]
+}
