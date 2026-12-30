@@ -1,5 +1,12 @@
-# Playwright web UI automation
+# Section 4 — Playwright UI automation
 
-Implement four independent JavaScript Playwright tests against the permitted ParaBank demo: register a unique user; verify wrong-password login error; open a Savings account; transfer between the user's own accounts and verify balances.
+## Setup
+    cd 04-playwright
+    npm install
+    npx playwright install chromium
 
-Use page objects or fixtures, semantic locators, baseURL, Chromium and no fixed sleeps. Generate an HTML report and capture useful failure screenshots. Keep credentials in environment variables or ignored local files; never commit real credentials. Add actual execution output after running.
+Run with npm test; view the HTML report with npm run report.
+
+The suite generates unique registration data and covers registration, incorrect-password login, savings-account opening and an own-account transfer confirmation. The wrong-password test requires a pre-created test account; replace the placeholder username in the test with that dedicated account.
+
+**Limitations to resolve during execution:** Demo-site selectors and account state can vary. The transfer scenario currently verifies the confirmation message, not the debit/credit balances. Add balance assertions against the demo UI/API before treating that acceptance criterion as complete. Run locally and commit genuine screenshots/report output. Authored tests are not execution evidence.
