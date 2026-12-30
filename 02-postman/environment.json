@@ -1,0 +1,43 @@
+{
+  "id": "qa-take-home-parabank-env",
+  "name": "ParaBank Demo",
+  "values": [
+    {
+      "key": "baseUrl",
+      "value": "https://parabank.parasoft.com/parabank/services/bank",
+      "enabled": true
+    },
+    {
+      "key": "username",
+      "value": "REPLACE_ME",
+      "enabled": true
+    },
+    {
+      "key": "password",
+      "value": "REPLACE_ME",
+      "enabled": true
+    },
+    {
+      "key": "accountId",
+      "value": "REPLACE_ME",
+      "enabled": true
+    },
+    {
+      "key": "fromAccountId",
+      "value": "REPLACE_ME",
+      "enabled": true
+    },
+    {
+      "key": "toAccountId",
+      "value": "REPLACE_ME",
+      "enabled": true
+    },
+    {
+      "key": "transferAmount",
+      "value": "REPLACE_ME",
+      "enabled": true
+    }
+  ],
+  "_postman_variable_scope": "environment",
+  "_postman_exported_using": "Postman"
+}
